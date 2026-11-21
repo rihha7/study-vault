@@ -1,0 +1,26 @@
+/* See the Tailwind configuration guide for advanced usage
+   https://tailwindcss.com/docs/configuration */
+
+@import "tailwindcss" source(none);
+@import "phoenix-colocated/study_vault/colocated.css";
+@source "../css";
+@source "../js";
+@source "../../lib/study_vault_web";
+/* Required for Tailwind to automatically pick up changes in colocated CSS files in dev */
+@source "../../_build/dev/phoenix-colocated/study_vault/*/";
+
+/* A Tailwind plugin that makes "hero-#{ICON}" classes available.
+   The heroicons installation itself is managed by your mix.exs */
+@plugin "../vendor/heroicons";
+
+/* Use the data attribute for dark mode  */
+/* custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *)); */
+
+
+@theme {
+  --font-silkscreen: "Silkscreen", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+  --font-jetbrains: "JetBrains Mono", monospace;
+  --font-space-grotesk: "Space Grotesk", sans-serif;
+  --font-space-mono: "Space Mono", monospace;
+}
