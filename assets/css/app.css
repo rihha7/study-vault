@@ -24,3 +24,24 @@
   --font-space-grotesk: "Space Grotesk", sans-serif;
   --font-space-mono: "Space Mono", monospace;
 }
+
+.ease-hover { transition: color 200ms ease, background-color 200ms ease, box-shadow 200ms ease, opacity 200ms ease; }
+
+section#subjects-display { grid-area: h; }
+section#dashboard-grid > .a { grid-area: a; }
+section#dashboard-grid > .b { grid-area: b; }
+section#dashboard-grid > .c { grid-area: c; }
+section#dashboard-grid > .d { grid-area: d; }
+section#dashboard-grid > .e { grid-area: e; }
+section#dashboard-grid > .f { grid-area: f; }
+
+section#dashboard-grid {
+  display: grid;
+  grid-template:
+    "h h h" 64px 
+    "a c e" 2fr
+    "b c e" 1fr
+    "b d e" 1fr
+    "b d f" 2fr
+    / 1fr 2fr 1fr; /* <- col widths */
+}

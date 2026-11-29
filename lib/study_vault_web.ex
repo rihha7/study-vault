@@ -87,6 +87,9 @@ defmodule StudyVaultWeb do
       # Core UI components
       import StudyVaultWeb.CoreComponents
 
+      # Icon Components
+      import StudyVaultWeb.IconComponents
+
       # Common modules used in templates
       alias Phoenix.LiveView.JS
       alias StudyVaultWeb.Layouts

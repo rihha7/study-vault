@@ -1,0 +1,111 @@
+<Layouts.flash_group flash={@flash} />
+
+<main class="flex-1 bg-neutral-100/70 text-[0.93rem] tracking-wide">
+
+  <section id="dashboard-navbar" class="w-63 h-full fixed top-0 left-0 bg-neutral-300/20 px-2 py-3 flex flex-col font-poppins font-medium">
+
+    <div class="flex items-center text-lg pl-1 py-0.5 group relative space-x-2">
+      <.dashboard_logo />
+      <p class="font-bold opacity-70">StudyVault</p>
+    </div>
+
+    <div class="flex flex-col space-y-7 mt-5">
+      <!-- PROGRESS -->
+      <div class="flex flex-col space-y-1.25">
+        <p class="select-none uppercase text-xs font-jetbrains tracking-wider font-bold ml-2 mb-1.5">Progress</p>
+        <.nav_link link="Dashboard" icon="home" selected />
+        <.nav_link link="Daily Tracker" icon="calendar" />
+      </div>
+
+      <!-- MATERIAL -->
+      <div class="flex flex-col space-y-1">
+        <p class="select-none uppercase text-xs font-jetbrains tracking-wider font-bold ml-2 mb-1.5">Material</p>
+        <.nav_link link="Flashcards" icon="flashcards" />
+        <.nav_link link="My Notes" icon="notes" />
+        <.nav_link link="Files" icon="cloud" />
+        <.nav_link link="AI Assistant" icon="sparkles" />
+      </div>
+
+      <!-- ACCOUNT -->
+      <div class="flex flex-col space-y-1">
+        <p class="select-none uppercase text-xs font-jetbrains tracking-wider font-bold ml-2 mb-1.5">Account</p>
+        <.nav_link link="Settings" icon="settings" />
+        <.nav_link link="Profile" icon="profile" />
+      </div> 
+    </div>
+
+    <button class="mt-auto cursor-pointer py-0.5 pl-5 pr-0.5 text-left rounded-full flex justify-between items-center space-x-2.25 bg-black text-white border-2 border-black hover:text-black hover:font-semibold hover:bg-white group ease-hover">
+      <span class="leading-2 mt-px">Logout?</span>
+      <div class="rounded-full p-1.25 bg-white/70 text-black group-hover:bg-black/80 group-hover:text-white">
+        <.logout_icon />
+      </div>
+    </button>
+  </section>
+
+
+
+
+  <section class="ml-63 min-h-screen font-space-grotesk font-semibold text-[0.93rem] flex flex-col">
+    <div class="flex items-baseline justify-between mx-6 mt-6">
+      <h1 class="text-[1.4rem] font-poppins">Good morning, user!</h1>
+      <button class="select-none cursor-pointer border-[1.5px] py-1 px-5 rounded-full font-poppins hover:bg-black hover:text-white ease-hover">+ add a new subject</button>
+    </div>
+
+    <section id="dashboard-grid" class="m-4 flex-1 mt-4 p-3 gap-3 bg-neutral-200/70 rounded-md">
+
+      <section id="subjects-display" class="font-poppins tracking-wider overflow-x-hidden relative">
+        <div class="w-max flex space-x-4 h-full">
+          <div class="w-80 flex flex-col justify-between pt-2.25 pb-1.75 px-3.5 rounded-sm bg-white">
+            <p class="font-bold">Mathematics</p>
+            <div class="flex items-center justify-between text-[0.76rem] mt-0.5">
+              <span class="opacity-50">Total: 16h 3m</span>
+              <span class="">something</span>
+            </div>
+          </div>
+
+          <div class="w-80 flex flex-col justify-between pt-2.25 pb-1.75 px-3.5 rounded-sm bg-white">
+            <p class="font-bold">Programming</p>
+            <div class="flex items-center justify-between text-[0.76rem] mt-0.5">
+              <span class="opacity-50">Total: 1h</span>
+              <span class="">something</span>
+            </div>
+          </div>
+
+          <div class="w-80 flex flex-col justify-between pt-2.25 pb-1.75 px-3.5 rounded-sm bg-white">
+            <p class="font-bold">German</p>
+            <div class="flex items-center justify-between text-[0.76rem] mt-0.5">
+              <span class="opacity-50">Total: 48m</span>
+              <span class="">something</span>
+            </div>
+          </div>
+        </div>
+        
+        <button class="absolute left-7 top-3.75 -rotate-180"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-8 opacity-60 hover:opacity-100 cursor-pointer ease-hover"><path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm4.28 10.28a.75.75 0 0 0 0-1.06l-3-3a.75.75 0 1 0-1.06 1.06l1.72 1.72H8.25a.75.75 0 0 0 0 1.5h5.69l-1.72 1.72a.75.75 0 1 0 1.06 1.06l3-3Z" clip-rule="evenodd" /></svg></button>
+
+        <button class="absolute right-7 top-3"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-8 opacity-60 hover:opacity-100 block cursor-pointer ease-hover"><path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm4.28 10.28a.75.75 0 0 0 0-1.06l-3-3a.75.75 0 1 0-1.06 1.06l1.72 1.72H8.25a.75.75 0 0 0 0 1.5h5.69l-1.72 1.72a.75.75 0 1 0 1.06 1.06l3-3Z" clip-rule="evenodd" /></svg></button>
+      </section>
+
+      <section class="bg-white border a"></section>
+
+      <section class="bg-white border b flex flex-col font-poppins text-sm">
+        <div class="mt-auto flex flex-row items-center justify-between">
+          <div class="border-[1.5px] pt-1 pb-0.75 pl-2.5 pr-4 space-x-1.75 w-fit rounded-sm flex items-center ">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.9" stroke="currentColor" class="size-4.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+            <span class="">something</span>
+          </div>
+
+          <div class="bg-black text-white pt-1.25 pb-1 pl-2.5 pr-4 space-x-1.75 w-fit rounded-sm flex items-center ">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-4.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+            <span class="font-medium">today</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white border c"></section>
+      <section class="bg-white border d"></section>
+      <section class="bg-white border e"></section>
+      <section class="bg-white border f"></section>
+    </section>
+  </section>
+
+</main>
