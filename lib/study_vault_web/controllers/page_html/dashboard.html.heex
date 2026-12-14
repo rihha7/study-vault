@@ -1,111 +1,163 @@
 <Layouts.flash_group flash={@flash} />
-
-<main class="flex-1 bg-neutral-100/70 text-[0.93rem] tracking-wide">
-
-  <section id="dashboard-navbar" class="w-63 h-full fixed top-0 left-0 bg-neutral-300/20 px-2 py-3 flex flex-col font-poppins font-medium">
-
-    <div class="flex items-center text-lg pl-1 py-0.5 group relative space-x-2">
-      <.dashboard_logo />
-      <p class="font-bold opacity-70">StudyVault</p>
-    </div>
-
-    <div class="flex flex-col space-y-7 mt-5">
-      <!-- PROGRESS -->
-      <div class="flex flex-col space-y-1.25">
-        <p class="select-none uppercase text-xs font-jetbrains tracking-wider font-bold ml-2 mb-1.5">Progress</p>
-        <.nav_link link="Dashboard" icon="home" selected />
-        <.nav_link link="Daily Tracker" icon="calendar" />
-      </div>
-
-      <!-- MATERIAL -->
-      <div class="flex flex-col space-y-1">
-        <p class="select-none uppercase text-xs font-jetbrains tracking-wider font-bold ml-2 mb-1.5">Material</p>
-        <.nav_link link="Flashcards" icon="flashcards" />
-        <.nav_link link="My Notes" icon="notes" />
-        <.nav_link link="Files" icon="cloud" />
-        <.nav_link link="AI Assistant" icon="sparkles" />
-      </div>
-
-      <!-- ACCOUNT -->
-      <div class="flex flex-col space-y-1">
-        <p class="select-none uppercase text-xs font-jetbrains tracking-wider font-bold ml-2 mb-1.5">Account</p>
-        <.nav_link link="Settings" icon="settings" />
-        <.nav_link link="Profile" icon="profile" />
-      </div> 
-    </div>
-
-    <button class="mt-auto cursor-pointer py-0.5 pl-5 pr-0.5 text-left rounded-full flex justify-between items-center space-x-2.25 bg-black text-white border-2 border-black hover:text-black hover:font-semibold hover:bg-white group ease-hover">
-      <span class="leading-2 mt-px">Logout?</span>
-      <div class="rounded-full p-1.25 bg-white/70 text-black group-hover:bg-black/80 group-hover:text-white">
-        <.logout_icon />
-      </div>
-    </button>
-  </section>
-
-
-
-
+<Layouts.app flash={@flash}>
   <section class="ml-63 min-h-screen font-space-grotesk font-semibold text-[0.93rem] flex flex-col">
-    <div class="flex items-baseline justify-between mx-6 mt-6">
-      <h1 class="text-[1.4rem] font-poppins">Good morning, user!</h1>
-      <button class="select-none cursor-pointer border-[1.5px] py-1 px-5 rounded-full font-poppins hover:bg-black hover:text-white ease-hover">+ add a new subject</button>
-    </div>
+    <.dashboard_header /> 
 
-    <section id="dashboard-grid" class="m-4 flex-1 mt-4 p-3 gap-3 bg-neutral-200/70 rounded-md">
+    <section id="dashboard-grid" class="flex-1 mt-3 p-3 gap-3">
 
-      <section id="subjects-display" class="font-poppins tracking-wider overflow-x-hidden relative">
-        <div class="w-max flex space-x-4 h-full">
-          <div class="w-80 flex flex-col justify-between pt-2.25 pb-1.75 px-3.5 rounded-sm bg-white">
-            <p class="font-bold">Mathematics</p>
-            <div class="flex items-center justify-between text-[0.76rem] mt-0.5">
-              <span class="opacity-50">Total: 16h 3m</span>
-              <span class="">something</span>
+      <section id="subjects-display" class="font-poppins tracking-wider overflow-x-auto no-scrollbar relative border-[1.5px] rounded-sm border-black/30">
+        <div class="flex space-x-2 h-full pt-1.25 pb-1.5 pl-1.5 w-full">
+          <template id="dashboard-subject"> <!-- generate each subject, color, value from this template in JS -->
+            <!-- colors: bg-purple-200, bg-blue-200/60, bg-green-200/60 -->
+            <div class="min-w-85 grow flex flex-col justify-between pt-2 pb-1 pl-3 pr-1.5 rounded-xs bg-purple-200">
+            <p id="subject" class="font-bold text-sm">Subject</p>
+            <div class="flex items-center justify-between text-[0.7rem] mt-0">
+              <span id="total-flashcards" class="opacity-50">Total: 30/100</span>
+              <.link1 text="> revise" />
             </div>
           </div>
-
-          <div class="w-80 flex flex-col justify-between pt-2.25 pb-1.75 px-3.5 rounded-sm bg-white">
-            <p class="font-bold">Programming</p>
-            <div class="flex items-center justify-between text-[0.76rem] mt-0.5">
-              <span class="opacity-50">Total: 1h</span>
-              <span class="">something</span>
-            </div>
-          </div>
-
-          <div class="w-80 flex flex-col justify-between pt-2.25 pb-1.75 px-3.5 rounded-sm bg-white">
-            <p class="font-bold">German</p>
-            <div class="flex items-center justify-between text-[0.76rem] mt-0.5">
-              <span class="opacity-50">Total: 48m</span>
-              <span class="">something</span>
-            </div>
-          </div>
-        </div>
-        
-        <button class="absolute left-7 top-3.75 -rotate-180"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-8 opacity-60 hover:opacity-100 cursor-pointer ease-hover"><path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm4.28 10.28a.75.75 0 0 0 0-1.06l-3-3a.75.75 0 1 0-1.06 1.06l1.72 1.72H8.25a.75.75 0 0 0 0 1.5h5.69l-1.72 1.72a.75.75 0 1 0 1.06 1.06l3-3Z" clip-rule="evenodd" /></svg></button>
-
-        <button class="absolute right-7 top-3"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-8 opacity-60 hover:opacity-100 block cursor-pointer ease-hover"><path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm4.28 10.28a.75.75 0 0 0 0-1.06l-3-3a.75.75 0 1 0-1.06 1.06l1.72 1.72H8.25a.75.75 0 0 0 0 1.5h5.69l-1.72 1.72a.75.75 0 1 0 1.06 1.06l3-3Z" clip-rule="evenodd" /></svg></button>
-      </section>
-
-      <section class="bg-white border a"></section>
-
-      <section class="bg-white border b flex flex-col font-poppins text-sm">
-        <div class="mt-auto flex flex-row items-center justify-between">
-          <div class="border-[1.5px] pt-1 pb-0.75 pl-2.5 pr-4 space-x-1.75 w-fit rounded-sm flex items-center ">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.9" stroke="currentColor" class="size-4.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
-            <span class="">something</span>
-          </div>
-
-          <div class="bg-black text-white pt-1.25 pb-1 pl-2.5 pr-4 space-x-1.75 w-fit rounded-sm flex items-center ">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-4.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
-            <span class="font-medium">today</span>
-          </div>
+          </template>
+          <.subjects_examples /> 
         </div>
       </section>
 
-      <section class="bg-white border c"></section>
-      <section class="bg-white border d"></section>
-      <section class="bg-white border e"></section>
-      <section class="bg-white border f"></section>
+      <section id="recent-best-display" class="border-[1.5px] border-black/30 text-xs tracking-wider rounded-sm font-poppins p-2 flex flex-col justify-between overflow-x-hidden">
+        <div class="flex justify-between items-start">
+          <p><span id="recent-date">29th September 2026</span> <.mini_check_icon /><span id="recent-date-phrase" class="opacity-60 block">yesterday</span></p>
+          <div id="recent-total" title="Flashcards studied" class="border-[1.5px] py-1 pb-[2.5px] pl-1.25 pr-1 rounded-xs bg-green-200">30</div>
+        </div>
+
+        <div class="hidden flex justify-between items-start">
+          <p><span id="best-date">1st September 2026</span> 🥇<span id="best-date-phrase" class="opacity-60 block">29 days ago</span></p>
+          <div id="best-total" title="Flashcards studied" class="border-[1.5px] py-1 pb-[2.5px] pl-1.25 pr-1 rounded-xs bg-[#eae789]">130</div>
+        </div>
+
+        <div class="flex items-center text-white text-xs space-x-1 whitespace-nowrap overflow-x-scroll no-scrollbar w-fit max-w-[20vw] mx-auto py-2">
+          <p class="bg-black/70 rounded-xs pr-1 pl-1.25 pt-0.5 pb-px">MAT: 5</p>
+          <p class="bg-black/70 rounded-xs pr-1 pl-1.25 pt-0.5 pb-px">PRO: 5</p>
+          <p class="bg-black/70 rounded-xs pr-1 pl-1.25 pt-0.5 pb-px">GER: 10</p>
+          <p class="bg-black/70 rounded-xs pr-1 pl-1.25 pt-0.5 pb-px">BSL: 5</p>
+          <p class="bg-black/70 rounded-xs pr-1 pl-1.25 pt-0.5 pb-px">PHY: 5</p>
+        </div>
+
+        <div class="flex justify-between items-end">
+          <div title="current streak" class="flex flex-col items-center -mb-1 cursor-pointer">
+            <.fire_icon />
+            <span>324</span>
+          </div>
+          <.link2 text="see your best day" /> <!-- if none: account created, phrase: 'account created', count: 0/n -->
+        </div>
+      </section>
+
+
+
+      <section id="history-log" class="bg-white border-[1.5px] border-black/30 rounded-sm font-poppins px-3 py-2 flex flex-col justify-between">
+        <h4 class="underline underline-offset-[2.5px] decoration-black/40">history log</h4>
+
+        <div class="overflow-y-auto no-scrollbar max-h-[35vh]">
+          <p class="mb-0.5 text-[0.8rem] opacity-75 text-right mr-0.5">yesterday</p>
+          <div class="mb-2 border border-black/40 border-l-5 border-l-black bg-black/15 px-2 py-1.5 rounded-sm text-xs flex flex-col">
+            <span class="opacity-50 font-bold mb-0.5">18-11-2026</span>
+            <!-- generate in JS -->
+            <span>- Studied 3 flashcards!</span>
+            <span>- Reviewed 3 flashcards!</span>
+            <span>- Created 3 flashcards!</span>
+            <span>- Uploaded n files!</span>
+            <span>- Added to my notes!</span>
+          </div>
+
+          <p class="text-[0.8rem] opacity-75 text-right mr-0.5">older</p>
+          <div class="border border-black/40 border-l-5 border-l-black bg-black/15 px-2 py-1.5 rounded-sm text-xs flex flex-col mb-2">
+            <span class="opacity-50 font-bold mb-0.5">20-09-2026</span>
+            <span>- Studied 3 flashcards!</span>
+            <span>- Reviewed 3 flashcards!</span>
+            <span>- Created 3 flashcards!</span>
+            <span>- Uploaded n files!</span>
+            <span>- Added to my notes!</span>
+          </div>
+
+          <div class="mb-2 border border-black/40 border-l-5 border-l-black bg-black/15 px-2 py-1.5 rounded-sm text-xs flex flex-col">
+            <span class="opacity-50 font-bold mb-0.5">10-09-2026</span>
+            <span>- Account created!</span>
+          </div>
+        </div>
+      </section>
+
+
+
+      <section id="quick-flashcard-rev" class="bg-white border-[1.5px] border-black/30 rounded-sm font-poppins px-3 py-2 flex flex-col justify-between">
+        <h4 class="underline underline-offset-[2.5px] decoration-black/40">stay ahead!</h4>
+
+        <section class="text-sm mb-1.25 flex mx-auto items-center space-x-2">
+          <.quick_flashcard_revision_link type="oldest-created" oldest date="00-00-0000" />
+          <.quick_flashcard_revision_link type="oldest-studied" oldest review date="00-00-0000" />
+          <.quick_flashcard_revision_link type="latest-created" date="00-00-0000" />
+          <.quick_flashcard_revision_link type="latest-studied" review date="00-00-0000" />
+        </section>
+
+        <div class="flex item-center justify-between text-xs">
+          <.link2 text="continue notes" />
+          <.link2 text="study flashcards" flashcards />
+        </div>
+      </section>
+
+
+
+      <section id="current-month-prog" class="bg-white border-[1.5px] border-black/30 rounded-sm flex font-poppins">
+        <div class="flex flex-col justify-center rounded-md bg-neutral-200 pl-4 pr-3 w-fit my-2.5 ml-2.5">
+          <div id="current-month" class="opacity-60 text-sm">month</div>
+          <div id="day-of-week">day</div>
+          <div id="current-date" class="text-6xl mt-1.5 mb-1 -ml-1">00</div>
+        </div>
+
+        <div class="flex-1 flex flex-col items-center justify-center space-y-1 pt-1">
+          <div class="relative underline underline-offset-2 decoration-[0.5px] mb-2 decoration-wavy">
+            <span id="current-month">month</span>
+            <span id="current-year" class="opacity-60">year</span>
+          </div>
+
+          <div id="calendar" class="grid grid-cols-[repeat(7,min-content)] gap-1.5 px-3 pt-1">
+            <.calendar_header /> 
+            <template id="cell">
+              <div class="bg-neutral-300 pt-0.5 pl-px text-[0.73rem] text-center rounded-full size-6 flex items-center justify-center mx-auto"></div>
+            </template>
+          </div>
+        </div>
+      </section>
+
+
+
+      <section id="account-display" class="bg-white border-[1.5px] border-black/30 rounded-sm flex flex-col items-center justify-between py-1">
+        <div class="mt-5 flex flex-col items-center">
+          <.profile2_icon />
+          <div>hello, <span id="username">@username</span>!</div>
+
+          <div class="font-poppins text-xs flex items-center space-x-1 mt-2">
+            <a href="" class="border-2 border-black flex items-center bg-black text-white pr-2 pl-2.25 py-px gap-2 rounded-full hover:bg-neutral-200 hover:text-black ease-hover">settings</a>
+            <a href="" class="border rounded-full border-black/30 ease-hover group"><.help_icon /></a>
+            <a href="" class="border-2 border-black flex items-center bg-black text-white pr-2 pl-2.5 py-px gap-2 rounded-full hover:bg-neutral-200 hover:text-black ease-hover">profile</a>
+          </div>
+        </div>
+        <p class="opacity-40 text-xs">welcome to your study vault</p>
+      </section>
+
+
+
+      <section id="current-year-prog" class="bg-black text-white text-xs font-space-mono tracking-wider font-bold flex flex-col overflow-hidden rounded-sm py-2 px-2.75">
+        <div class="flex items-center justify-between">
+          <h4 class="font-poppins font-bold underline underline-offset-3 decoration-white/40">this year...</h4>
+
+          <div class="flex text-[0.7rem] items-center space-x-2 text-white/50">
+            <div id="active-days-this-year">3d</div>
+            <div id="current-year" class="border rounded-xs py-px px-1.5 cursor-pointer hover:text-white ease-hover"></div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto mt-auto">
+          <section id="heatmap" class="no-scrollbar pt-4 grid grid-rows-7 grid-flow-col gap-0.5 relative"></section>
+        </div>
+      </section>
+
     </section>
   </section>
-
-</main>
+</Layouts.app>

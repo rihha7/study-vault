@@ -89,6 +89,10 @@ defmodule StudyVaultWeb do
 
       # Icon Components
       import StudyVaultWeb.IconComponents
+      # Dashboard Components
+      import StudyVaultWeb.DashboardComponents
+      # Sidebar Components
+      import StudyVaultWeb.SidebarComponents
 
       # Common modules used in templates
       alias Phoenix.LiveView.JS

@@ -4,99 +4,46 @@
 <main class="flex-1 flex items-center justify-center bg-neutral-100">
   <% # bg-neutral-200, bg-slate-100, bg-amber-50, bg-stone-50 %>
   <section id="left" class="flex flex-col justify-center pr-40 pb-10">
-    <p class="uppercase font-black tracking-wider opacity-50 font-space-grotesk text-sm mx-auto -mb-px">welcome to your</p>
-    <h1 class="select-none text-6xl font-silkscreen [text-shadow:2.4px_0_0_white,-2.4px_0_0_white,0_2.4px_0_white,0_-2.4px_0_white,2.4px_2.4px_0_white,-2.4px_2.4px_0_white,2.4px_-2.4px_0_white,-2.4px_-2.4px_0_white,3.7px_0_0_black,-3.7px_0_0_black,0_3.7px_0_black,0_-3.7px_0_black,3.7px_3.7px_0_black,-3.7px_3.7px_0_black,3.7px_-3.7px_0_black,-3.7px_-3.7px_0_black]  [-webkit-text-stroke:2px_#000000] flex items-center gap-x-3">study<span class="text-[1.5rem] text-shadow-none font-black [-webkit-text-stroke-width:0.1px] mt-2.5">✧</span>vault</h1>
-
+    <.study_vault_logo />
     <hr class="mt-4 opacity-50"/>
-    
     <div class="flex justify-between items-center mt-4">
       <ul class="font-space-grotesk text-sm tracking-wide font-semibold text-black/50 uppercase w-fit">
-        <li class="flex items-center">
-          <span class="text-black text-[0.6rem] pr-1.5 select-none">✧</span>
-          create
-          <span class="text-black/80 pl-1.5">flashcards</span>
-        </li>
-
-        <li class="flex items-center">
-          <span class="text-black text-[0.6rem] pr-1.5 select-none">✧</span>
-          <span class="text-black/80 pr-1.5">track</span>
-          progress
-        </li>
-
-        <li class="flex items-center">
-          <span class="text-black text-[0.6rem] pr-1.5 select-none">✧</span>
-          store
-          <span class="text-black/80 pl-1.5">notes</span>
-        </li>
+        <.point dark_text="create & manage" light_text="decks" />
+        <.point reverse dark_text="subject" light_text="organise by" />
+        <.point dark_text="upload" light_text="files" />
       </ul>
 
-
       <ul class="font-space-grotesk text-sm tracking-wide font-semibold text-black/50 uppercase w-fit">
-        <li class="flex items-center justify-end">
-          create
-          <span class="text-black/80 pl-1.5">flashcards</span>
-          <span class="text-black text-[0.6rem] pl-1.5 select-none">✧</span>
-        </li>
-
-        <li class="flex items-center justify-end">
-          <span class="text-black/80 pr-1.5">track</span>
-          progress
-          <span class="text-black text-[0.6rem] pl-1.5 select-none">✧</span>
-        </li>
-
-        <li class="flex items-center justify-end">
-          store
-          <span class="text-black/80 pl-1.5">notes</span>
-          <span class="text-black text-[0.6rem] pl-1.5 select-none">✧</span>
-        </li>
+        <.point right reverse dark_text="generation" light_text="AI flashcard" />
+        <.point right dark_text="progress" light_text="insights" />
+        <.point right reverse dark_text="assistance" light_text="AI" />
       </ul>
     </div>
   </section>
-
-
-
-
 
 
   <section id="right" class="rounded-lg px-7 py-8 bg-gray-300/60">
     <section id="login" class="flex flex-col justify-between space-y-6">
       <h1 class="text-center font-poppins font-semibold text-xl">log in</h1>
 
-      <div class="flex flex-col space-y-5">
-        <div class="space-y-1">
-          <p class="select-none font-jetbrains text-xs uppercase tracking-widest font-extrabold opacity-60 ml-2">username / email</p>
-          <input name="user" type="text" class="bg-white hover:outline-[1.5px] hover:outline-black/50 focus:outline-2 focus:outline-black/70 font-poppins rounded-xs px-2.25 pt-1.25 pb-1 text-lg font-light" size="40" minlength="4" maxlength="254" />
-        </div>
+      <form action="/login" method="post" class="flex flex-col space-y-5">
+        <.username_component />
+        <.password_component />
+        <.submit_btn type="sign-in" />
 
-        <div class="space-y-1 relative mb-3">
-          <p class="select-none font-jetbrains text-xs uppercase tracking-widest font-extrabold opacity-60 ml-2">password</p>
-          <input name="password" type="password" class="bg-white hover:outline-[1.5px] hover:outline-black/50 focus:outline-2 focus:outline-black/70 font-poppins rounded-xs px-2 pt-1 pb-0.75 text-lg font-light" size="40" minlength="8" maxlength="64" />
-          <div class="flex absolute top-1/2 right-2">
-            <svg id="password-hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5 cursor-pointer hidden"><path d="M10 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" /><path fill-rule="evenodd" d="M.664 10.59a1.651 1.651 0 0 1 0-1.186A10.004 10.004 0 0 1 10 3c4.257 0 7.893 2.66 9.336 6.41.147.381.146.804 0 1.186A10.004 10.004 0 0 1 10 17c-4.257 0-7.893-2.66-9.336-6.41ZM14 10a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" clip-rule="evenodd" /></svg>
-            <svg id="password-visible" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5 cursor-pointer hidden"><path fill-rule="evenodd" d="M3.28 2.22a.75.75 0 0 0-1.06 1.06l14.5 14.5a.75.75 0 1 0 1.06-1.06l-1.745-1.745a10.029 10.029 0 0 0 3.3-4.38 1.651 1.651 0 0 0 0-1.185A10.004 10.004 0 0 0 9.999 3a9.956 9.956 0 0 0-4.744 1.194L3.28 2.22ZM7.752 6.69l1.092 1.092a2.5 2.5 0 0 1 3.374 3.373l1.091 1.092a4 4 0 0 0-5.557-5.557Z" clip-rule="evenodd" /><path d="m10.748 13.93 2.523 2.523a9.987 9.987 0 0 1-3.27.547c-4.258 0-7.894-2.66-9.337-6.41a1.651 1.651 0 0 1 0-1.186A10.007 10.007 0 0 1 2.839 6.02L6.07 9.252a4 4 0 0 0 4.678 4.678Z" /></svg>
-          </div>
-        </div>
-
-        <button id="submit-to-login" class="font-poppins font-semibold text-white bg-black/70 py-1.25 rounded-sm mt-1 cursor-default relative
-                       after:opacity-0 before:opacity-0 duration-300 transition-opacity
-                       after:content-['invalid_username/email/password'] after:font-bold after:tracking-wide after:absolute after:font-jetbrains after:top-full after:text-black after:text-xs after:uppercase after:left-1/2 after:-translate-x-1/2 after:whitespace-nowrap after:pointer-events-none after:mt-2 after:pt-0.75 after:px-2 after:pb-0.5 after:rounded-xs after:bg-white after:border-[1.5px] after:border-gray-800 before:w-0 before:h-0 before:absolute before:top-full before:border-l-7 before:border-r-7 before:border-b-7 before:border-l-transparent before:border-r-transparent before:border-b-gray-800 before:mt-0.75 before:left-1/2 before:pointer-events-none before:-translate-x-1/2
-          ">submit</button>
         <% # 1. No pointer-events when email &/ password is empty (trim leading + trailing whitespaces) %>
         <% # 2. Check if account exists %>
         <% # 3. Check if password is correct %>
         <% # do not tell user which was wrong (username/password) %>
+        <% # If incorrect, KEEP both inputs, and FOCUS on password so user can easily correct %>
         <div class="select-none hidden">please enter both login details</div>
-      </div>
+      </form>
 
       <div class="mx-auto w-fit flex space-x-3 font-extrabold">
-        <button class="cursor-pointer font-space-grotesk py-0.5 tracking-wider px-4 border-[1.5px] rounded-[3px] bg-white/50 hover:bg-white hover:[-webkit-text-stroke:0.2px_black]">reset password</button>
-        <button class="cursor-pointer font-space-grotesk font-semibold py-0.5 tracking-wider px-4 border-[1.5px] border-black bg-black text-white rounded-[3px] flex items-center group">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="group-hover:mr-2 group-hover:-ml-1 size-0 group-hover:size-3 transition-[width] duration-150 pointer-events-none"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
-          create account
-        </button>
+        <button class="cursor-pointer font-space-grotesk py-0.5 tracking-wider px-4 border-[1.5px] rounded-[3px] bg-white/30 hover:bg-white hover:[-webkit-text-stroke:0.2px_black]">reset password</button>
+        <button class="cursor-pointer font-space-grotesk font-semibold py-0.5 tracking-wider px-4 border-[1.5px] border-black bg-black text-white rounded-[3px] flex items-center group"><.arrow_right_icon />create account</button>
       </div>
     </section>
-
 
     <section id="create-account" class="hidden"></section>
     <section id="reset-password" class="hidden"></section>
